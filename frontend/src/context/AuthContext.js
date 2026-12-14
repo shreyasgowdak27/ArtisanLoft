@@ -19,7 +19,7 @@ const normalizeUser = (supabaseUser) => {
     name,
     phone: metadata.phone || supabaseUser.phone || '',
     city: metadata.city || '',
-    role: supabaseUser.app_metadata?.role || metadata.role || 'customer',
+    role: supabaseUser.app_metadata?.role || 'customer',
     joinDate: supabaseUser.created_at
       ? supabaseUser.created_at.split('T')[0]
       : new Date().toISOString().split('T')[0],

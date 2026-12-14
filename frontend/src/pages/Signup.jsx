@@ -48,6 +48,12 @@ export default function Signup() {
       return;
     }
 
+    // new: phone rule
+    if (formData.phone && !/^\d{10}$/.test(formData.phone)) {
+      setError('Phone number must be exactly 10 digits');
+      return;
+    }
+
     setLoading(true);
 
     const result = await signup({

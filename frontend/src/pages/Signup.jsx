@@ -49,10 +49,10 @@ export default function Signup() {
     }
 
     // new: phone rule
-    if (formData.phone && !/^\d{10}$/.test(formData.phone)) {
-      setError('Phone number must be exactly 10 digits');
-      return;
-    }
+    if (formData.phone && !/^[6-9]\d{9}$/.test(formData.phone)) {
+  setError('Enter a valid 10-digit Indian mobile number');
+  return;
+}
 
     setLoading(true);
 
